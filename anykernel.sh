@@ -143,12 +143,9 @@ configure_auto() {
       ;;
   esac
 
-  # Auto mode: spoof only for the OPLUS Port ROM (rom_port), off otherwise.
-  if [ "$rom" = "rom_port" ]; then
-    spoof="selinux_spoof_on"
-  else
-    spoof="selinux_spoof_off"
-  fi
+  # Auto mode (also the timeout default): spoof stays off.  Turning it
+  # on is a deliberate manual-mode choice.
+  spoof="selinux_spoof_off"
 
   sleep 0.5
 
