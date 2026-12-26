@@ -264,21 +264,6 @@ else
   choose_config_mode
 fi
 
-# Ki Project's own ColorOS port runs real enforcing, which rom_port forces off.
-# Checked here so every path above that picks rom_port is covered.
-if [ "$rom" = "rom_port" ]; then
-    SLOT=$(getprop ro.boot.slot_suffix 2>/dev/null);
-    [ -z "$SLOT" ] && SLOT=$(grep -o 'androidboot\.slot_suffix=[^ ]*' /proc/cmdline 2>/dev/null | cut -d= -f2);
-    mkdir -p /k_chk 2>/dev/null;
-    [ "$BOOTMODE" = "true" ] || mount -o ro "/dev/block/mapper/system$SLOT" /k_chk 2>/dev/null || \
-        mount -o ro /dev/block/mapper/system /k_chk 2>/dev/null;
-    if grep -qs "^ro\.build\.version\.oplusrom\.display=.*By Ki Project" /my_manifest/build.prop /k_chk/my_manifest/build.prop; then
-        rom="rom_oem";
-        ui_print "  -> Ki Project ROM: real enforcing (rom_oem)";
-    fi;
-    umount /k_chk 2>/dev/null; rmdir /k_chk 2>/dev/null;
-fi;
-
 mv *-Image $home/Image
 mv *-dtb $home/dtb
 mv *-dtbo.img $home/dtbo.img
