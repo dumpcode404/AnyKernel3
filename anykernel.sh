@@ -81,6 +81,14 @@ configure_manual() {
   # (Without this, "rom" stayed empty in manual mode and e404_args started with a bare comma.)
   [ "$oplus" = "1" ] && rom="rom_port"
 
+  # SELinux enforcing spoof: flash-time choice, applied by the kernel
+  # through the e404_args token (selinux_spoof_on/off).
+  select_option "SELinux Enforce Spoof" "Spoof ON" "Spoof OFF"
+  case "$SELECT_RESULT" in
+    *"Spoof ON"*) spoof="selinux_spoof_on" ;;
+    *) spoof="selinux_spoof_off" ;;
+  esac
+
 
   # Battery profile (Alioth only)
   if [[ "$devicename" == "alioth" ]]; then
@@ -134,6 +142,13 @@ configure_auto() {
       fi
       ;;
   esac
+
+  # Auto mode: spoof only for the OPLUS Port ROM (rom_port), off otherwise.
+  if [ "$rom" = "rom_port" ]; then
+    spoof="selinux_spoof_on"
+  else
+    spoof="selinux_spoof_off"
+  fi
 
   sleep 0.5
 
@@ -256,6 +271,8 @@ elif [[ "$oplus" == "1" ]]; then
     " Flash the OPLUS Port build of E404R instead."
 fi
 
+spoof="selinux_spoof_off"
+
 sleep 0.5
 if [[ "$SIDELOAD" == "1" ]]; then
   ui_print " " " ! Sideloading Detected, Overriding to Manual Configuration !"
@@ -271,8 +288,8 @@ mv *-dtbo.img $home/dtbo.img
 dump_boot
 
 ui_print "--> Applying configuration..."
-ui_print " $rom,$dtbo,$batt"
-patch_cmdline "e404_args" "e404_args=$rom,$dtbo,$batt"
+ui_print " $rom,$dtbo,$batt,$spoof"
+patch_cmdline "e404_args" "e404_args=$rom,$dtbo,$batt,$spoof"
 
 write_boot
 

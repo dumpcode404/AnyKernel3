@@ -28,3 +28,11 @@ The manual-mode DTB CPU Frequency choice and the auto-mode zip-name
 detection for it were removed; the kernel no longer offers that option,
 so the installer no longer sends any DTB token in `e404_args`.
 
+## SELinux enforcing spoof: chosen at flash time
+One kernel build serves both states. Manual configuration asks
+`SELinux Enforce Spoof` (Spoof ON / Spoof OFF) right after the ROM
+choice; Auto configuration turns the spoof on only for a detected
+OPLUS Port ROM (`rom_port`). The choice is passed as a
+`selinux_spoof_on`/`selinux_spoof_off` token in `e404_args`; when no
+token reaches the kernel, its compiled-in `CONFIG_SELINUX_SPOOF`
+default applies (y if `OPLUS_PORT`).
