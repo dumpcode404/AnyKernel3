@@ -25,8 +25,8 @@ CI packs the marker into the zip: `touch AnyKernel3/OPLUS_BUILD` and include it 
 
 ## Removed: DTB CPU frequency selection
 The manual-mode DTB CPU Frequency choice and the auto-mode zip-name
-detection for it were removed; the kernel no longer offers that option.
-The installer now always sends `dtb_def` in `e404_args`.
+detection for it were removed; the kernel no longer offers that option,
+so the installer no longer sends any DTB token in `e404_args`.
 
 ## Ki Project's own ColorOS port
 When the selected ROM type is `rom_port`, the installer also checks

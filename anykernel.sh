@@ -81,9 +81,6 @@ configure_manual() {
   # (Without this, "rom" stayed empty in manual mode and e404_args started with a bare comma.)
   [ "$oplus" = "1" ] && rom="rom_port"
 
-  # DTB: CPU frequency selection was removed (that kernel option no
-  # longer exists); always send the default DTB token to the kernel.
-  dtb="dtb_def"
 
   # Battery profile (Alioth only)
   if [[ "$devicename" == "alioth" ]]; then
@@ -139,7 +136,6 @@ configure_auto() {
   esac
 
   sleep 0.5
-  dtb="dtb_def"
 
   sleep 0.5
   if [[ "$devicename" == "alioth" ]]; then
@@ -290,8 +286,8 @@ mv *-dtbo.img $home/dtbo.img
 dump_boot
 
 ui_print "--> Applying configuration..."
-ui_print " $rom,$dtbo,$dtb,$batt"
-patch_cmdline "e404_args" "e404_args=$rom,$dtbo,$dtb,$batt"
+ui_print " $rom,$dtbo,$batt"
+patch_cmdline "e404_args" "e404_args=$rom,$dtbo,$batt"
 
 write_boot
 
