@@ -22,3 +22,15 @@ Other OPLUS port projects: `touch /data/local/tmp/e404_force_oplus` before flash
 * The OPLUS_BUILD marker guards both directions (see table).
 
 CI packs the marker into the zip: `touch AnyKernel3/OPLUS_BUILD` and include it in `zip -r9`.
+
+## Removed: DTB CPU frequency selection
+The manual-mode DTB CPU Frequency choice and the auto-mode zip-name
+detection for it were removed; the kernel no longer offers that option.
+The installer now always sends `dtb_def` in `e404_args`.
+
+## Ki Project's own ColorOS port
+When the selected ROM type is `rom_port`, the installer also checks
+`ro.build.version.oplusrom.display` in `/my_manifest/build.prop` (and in
+the system image mounted at `/k_chk`). If it contains `By Ki Project`,
+the ROM type is switched to `rom_oem`, because that port runs real
+enforcing and must not get the `rom_port` SELinux spoof.
